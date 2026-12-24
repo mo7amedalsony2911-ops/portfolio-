@@ -757,6 +757,45 @@ nav.main a:hover{background:transparent;color:var(--text)}
 .c-link{background:#fffdf6}
 .c-link:hover{border-color:var(--gold);box-shadow:0 16px 40px rgba(194,65,12,.22)}
 
+/* ---------- Restorant sim: menu, table booking, bill ---------- */
+.sim-re{background:linear-gradient(165deg,#4a2410,#2a1408 78%)}
+.re-menu{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.re-item{display:flex;align-items:center;gap:8px;border:1.5px solid rgba(255,247,234,.28);
+  background:rgba(255,247,234,.07);border-radius:14px;padding:10px 12px;min-height:58px;
+  transition:border-color var(--t-fast) var(--ease-out),background var(--t-med) var(--ease-out)}
+.re-item.sel{border-color:#f2a93b;background:rgba(234,88,12,.22)}
+.re-item .re-info{flex:1;min-width:0}
+.re-item .re-name{display:block;font-weight:800;font-size:15px;line-height:1.35}
+.re-item .re-price{display:block;color:#f5d9a8;font-weight:700;font-size:13px;margin-top:1px}
+.re-stepper{display:flex;align-items:center;gap:5px;flex:none}
+.re-step{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,247,234,.4);
+  background:rgba(255,247,234,.1);color:#fff7ea;font:inherit;font-weight:900;font-size:16px;
+  line-height:1;cursor:pointer;display:grid;place-items:center;
+  transition:background var(--t-fast) var(--ease-out),transform var(--t-med) var(--ease-out)}
+.re-step:hover{background:rgba(234,88,12,.45)}
+.re-step:active{transform:scale(.92)}
+.re-step:disabled{opacity:.4;cursor:default;transform:none}
+.re-qty{min-width:20px;text-align:center;font-family:"Sora",sans-serif;font-weight:800;font-size:15px}
+.re-tables{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.re-tables .re-lbl{font-weight:800;font-size:15px}
+.re-table{border:1.5px solid rgba(255,247,234,.32);background:rgba(255,247,234,.07);color:#fff7ea;
+  font:inherit;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px;
+  transition:border-color var(--t-fast) var(--ease-out),background var(--t-med) var(--ease-out),transform var(--t-med) var(--ease-out)}
+.re-table:hover{border-color:#f2a93b;transform:translateY(-1px)}
+.re-table.sel{background:linear-gradient(120deg,#c1440a,#9e3608);border-color:#f2c094}
+.re-table:disabled{opacity:.42;cursor:default;text-decoration:line-through;transform:none}
+.re-bill{background:rgba(0,0,0,.30);border:1px dashed rgba(245,217,168,.5);border-radius:14px;
+  padding:13px 16px;font-size:15px}
+.re-bill .re-bill-head{display:flex;justify-content:space-between;gap:12px;font-weight:900;
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,247,234,.18)}
+.re-bill .re-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:rgba(255,247,234,.92)}
+.re-bill .re-empty{color:rgba(255,247,234,.62);font-weight:600;line-height:1.7}
+.re-bill .re-total{display:flex;justify-content:space-between;gap:12px;font-weight:900;font-size:17px;
+  color:#f5d9a8;padding-top:9px;margin-top:8px;border-top:1px solid rgba(255,247,234,.18)}
+.re-status{font-weight:800;font-size:15.5px;line-height:1.7;color:#ede3c8;min-height:26px}
+.sim-btn:disabled{opacity:.45;cursor:default;transform:none}
+@media(max-width:420px){.re-menu{grid-template-columns:1fr 1fr}.re-item{padding:9px 10px}.re-item .re-name{font-size:14px}}
+
 /* ============================================================
    Hero repair — name first, no empty stage.
    The English name is the huge title in both languages, the
@@ -898,12 +937,12 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
   <!-- ABOUT -->
   <section id="about">
     <div class="sec-head reveal"><span class="num">01</span><h2 data-ar="نبذة عني" data-en="About me">نبذة عني</h2><span class="rule"></span></div>
-    <p class="about-txt reveal" data-ar="أنا <b>محمد حسام محمد</b>، طالب بكلية الحاسبات والمعلومات في <b>Innovation University</b>. أحب تحويل المشاكل اليومية إلى برامج تعمل فعلًا: مشروعي NileGuard يساعد الفلاح على قرار الري الصحيح، ومنصة «معلّم» تخدم المدرسين والطلاب، وOPTIMIND يولّد جداول الجامعة بمحرك C++، وCampus AI مرشد أكاديمي ذكي يجد بدائل للمحاضرات والسكاشن الفائتة لطلاب جامعتي. مشاريعي مرفوعة على GitHub ويمكنك تجربتها بنفسك."
-       data-en="I'm <b>Mohamed Hossam Mohamed</b>, a student at the Faculty of Computers &amp; Information, <b>Innovation University</b>. I love turning everyday problems into working software: NileGuard helps farmers make the right irrigation decision, the Muallim platform serves teachers and students, OPTIMIND generates university timetables with a C++ engine, and Campus AI is an AI academic advisor that finds alternatives for missed lectures and sections. My projects are on GitHub — try them yourself.">أنا <b>محمد حسام محمد</b>، طالب بكلية الحاسبات والمعلومات في <b>Innovation University</b>. أحب تحويل المشاكل اليومية إلى برامج تعمل فعلًا: مشروعي NileGuard يساعد الفلاح على قرار الري الصحيح، ومنصة «معلّم» تخدم المدرسين والطلاب، وOPTIMIND يولّد جداول الجامعة بمحرك C++، وCampus AI مرشد أكاديمي ذكي يجد بدائل للمحاضرات والسكاشن الفائتة لطلاب جامعتي. مشاريعي مرفوعة على GitHub ويمكنك تجربتها بنفسك.</p>
+    <p class="about-txt reveal" data-ar="أنا <b>محمد حسام محمد</b>، طالب بكلية الحاسبات والمعلومات في <b>Innovation University</b>. أحب تحويل المشاكل اليومية إلى برامج تعمل فعلًا: مشروعي NileGuard يساعد الفلاح على قرار الري الصحيح، ومنصة «معلّم» تخدم المدرسين والطلاب، وOPTIMIND يولّد جداول الجامعة بمحرك C++، وCampus AI مرشد أكاديمي ذكي يجد بدائل للمحاضرات والسكاشن الفائتة لطلاب جامعتي، وRestorant تطبيق سطح مكتب بـ Qt وC++ لطلبات المطاعم وحجز الترابيزات والفاتورة. مشاريعي مرفوعة على GitHub ويمكنك تجربتها بنفسك."
+       data-en="I'm <b>Mohamed Hossam Mohamed</b>, a student at the Faculty of Computers &amp; Information, <b>Innovation University</b>. I love turning everyday problems into working software: NileGuard helps farmers make the right irrigation decision, the Muallim platform serves teachers and students, OPTIMIND generates university timetables with a C++ engine, Campus AI is an AI academic advisor that finds alternatives for missed lectures and sections, and Restorant is a Qt/C++ desktop app for restaurant ordering, table booking and billing. My projects are on GitHub — try them yourself.">أنا <b>محمد حسام محمد</b>، طالب بكلية الحاسبات والمعلومات في <b>Innovation University</b>. أحب تحويل المشاكل اليومية إلى برامج تعمل فعلًا: مشروعي NileGuard يساعد الفلاح على قرار الري الصحيح، ومنصة «معلّم» تخدم المدرسين والطلاب، وOPTIMIND يولّد جداول الجامعة بمحرك C++، وCampus AI مرشد أكاديمي ذكي يجد بدائل للمحاضرات والسكاشن الفائتة لطلاب جامعتي، وRestorant تطبيق سطح مكتب بـ Qt وC++ لطلبات المطاعم وحجز الترابيزات والفاتورة. مشاريعي مرفوعة على GitHub ويمكنك تجربتها بنفسك.</p>
     <div class="stats">
       <div class="stat reveal"><div class="n"><span class="count" data-to="3">3</span></div><div class="t" data-ar="لغات برمجة" data-en="Programming languages">لغات برمجة</div></div>
-      <div class="stat reveal"><div class="n"><span class="count" data-to="4">4</span></div><div class="t" data-ar="مشاريع حقيقية" data-en="Real projects">مشاريع حقيقية</div></div>
-      <div class="stat reveal"><div class="n"><span class="count" data-to="2">2</span></div><div class="t" data-ar="مستودع عام على GitHub" data-en="Public GitHub repos">مستودع عام على GitHub</div></div>
+      <div class="stat reveal"><div class="n"><span class="count" data-to="5">5</span></div><div class="t" data-ar="مشاريع حقيقية" data-en="Real projects">مشاريع حقيقية</div></div>
+      <div class="stat reveal"><div class="n"><span class="count" data-to="3">3</span></div><div class="t" data-ar="مستودعات عامة على GitHub" data-en="Public GitHub repos">مستودعات عامة على GitHub</div></div>
       <div class="stat reveal"><div class="n"><span class="count" data-to="6">6</span></div><div class="t" data-ar="شهادات وورش موثقة" data-en="Certificates &amp; workshops">شهادات وورش موثقة</div></div>
     </div>
   </section>
@@ -921,7 +960,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
       <article class="skill tilt reveal">
         <div class="badge" style="background:linear-gradient(135deg,#e05a10,#b93f08);color:#fff7ea">C++</div>
         <h3>C++</h3>
-        <p data-ar="هياكل بيانات وخوارزميات وأداء عالٍ — بها بنيت محرك جدولة OPTIMIND." data-en="Data structures, algorithms and high performance — the language behind OPTIMIND's scheduling engine.">هياكل بيانات وخوارزميات وأداء عالٍ — بها بنيت محرك جدولة OPTIMIND.</p>
+        <p data-ar="هياكل بيانات وخوارزميات وأداء عالٍ — بها بنيت محرك جدولة OPTIMIND وتطبيق المطعم Restorant بـ Qt." data-en="Data structures, algorithms and high performance — the language behind OPTIMIND's scheduling engine and the Qt Restorant desktop app.">هياكل بيانات وخوارزميات وأداء عالٍ — بها بنيت محرك جدولة OPTIMIND وتطبيق المطعم Restorant بـ Qt.</p>
         <code data-type='std::cout &lt;&lt; "Hello, World!";'></code>
       </article>
       <article class="skill tilt reveal">
@@ -933,7 +972,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
     </div>
     <div class="tools reveal">
       <span class="lbl" data-ar="استخدمتها في مشاريعي:" data-en="Used in my projects:">استخدمتها في مشاريعي:</span>
-      <span class="tool">Git &amp; GitHub</span><span class="tool">JavaScript</span><span class="tool">React</span>
+      <span class="tool">Git &amp; GitHub</span><span class="tool">Qt</span><span class="tool">JavaScript</span><span class="tool">React</span>
       <span class="tool">Node.js</span><span class="tool">SQLite</span><span class="tool">HTML / CSS</span>
     </div>
   </section>
@@ -1045,6 +1084,32 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
           <input id="chatInput" type="text" autocomplete="off" maxlength="140">
           <button class="chat-send" type="submit" data-ar="إرسال" data-en="Send">إرسال</button>
         </form>
+      </div>
+    </article>
+    <!-- Restorant -->
+    <article class="project tilt reveal">
+      <div class="p-body">
+        <span class="p-tag" style="background:rgba(147,50,10,.14);color:var(--gold-deep)" data-ar="🍽️ تطبيق سطح مكتب — Qt / C++" data-en="🍽️ Desktop app — Qt / C++">🍽️ تطبيق سطح مكتب — Qt / C++</span>
+        <h3>Restorant<small data-ar="نظام طلبات وحجز ترابيزات للمطاعم — من تسجيل الدخول حتى الفاتورة" data-en="Restaurant ordering &amp; table booking — from login to the bill">نظام طلبات وحجز ترابيزات للمطاعم — من تسجيل الدخول حتى الفاتورة</small></h3>
+        <div class="p-row"><div class="k" style="color:var(--gold)" data-ar="المشكلة" data-en="The problem">المشكلة</div>
+          <p data-ar="إدارة طلبات المطعم وحجوزات الترابيزات يدويًا تسبب لخبطة: طلبات تضيع، ترابيزة تُحجز مرتين، وفاتورة تُحسب غلط." data-en="Running restaurant orders and table bookings by hand causes chaos: lost orders, double-booked tables, and wrong bills.">إدارة طلبات المطعم وحجوزات الترابيزات يدويًا تسبب لخبطة: طلبات تضيع، ترابيزة تُحجز مرتين، وفاتورة تُحسب غلط.</p></div>
+        <div class="p-row"><div class="k" style="color:var(--champagne)" data-ar="الحل" data-en="The solution">الحل</div>
+          <p data-ar="تطبيق سطح مكتب بـ Qt وC++: تسجيل دخول، قائمة أصناف يختار منها العميل طلبه، حجز ترابيزة من الترابيزات المتاحة، وفاتورة تُحسب تلقائيًا — كل ده في واجهة واحدة سريعة." data-en="A Qt/C++ desktop app: login, a menu to pick items from, booking from the available tables, and an automatically calculated bill — all in one fast interface.">تطبيق سطح مكتب بـ Qt وC++: تسجيل دخول، قائمة أصناف يختار منها العميل طلبه، حجز ترابيزة من الترابيزات المتاحة، وفاتورة تُحسب تلقائيًا — كل ده في واجهة واحدة سريعة.</p></div>
+        <div class="techs"><span class="tech">Qt</span><span class="tech">C++</span><span class="tech">Desktop App</span><span class="tech">Table Booking</span><span class="tech">Billing</span></div>
+        <div class="p-links">
+          <a class="p-link solid" href="https://github.com/mo7amedalsony2911-ops/restorant2" target="_blank" rel="noopener"><span data-ar="المستودع على GitHub" data-en="GitHub repository">المستودع على GitHub</span> ↗</a>
+        </div>
+      </div>
+      <div class="p-sim sim-re">
+        <div class="sim-head"><span class="live"></span><span data-ar="جرّب الطلب والحجز" data-en="Try ordering &amp; booking">جرّب الطلب والحجز</span><span class="sim-note" data-ar="(محاكاة)" data-en="(simulation)">(محاكاة)</span></div>
+        <div class="re-menu" id="reMenu"></div>
+        <div class="re-tables"><span class="re-lbl" data-ar="🪑 احجز ترابيزة:" data-en="🪑 Book a table:">🪑 احجز ترابيزة:</span><span id="reTables" style="display:contents"></span></div>
+        <div class="re-bill" id="reBill"></div>
+        <div class="re-status" id="reStatus" aria-live="polite"></div>
+        <div class="sim-btns">
+          <button type="button" class="sim-btn" id="reConfirm" data-ar="✅ تأكيد الطلب والحجز" data-en="✅ Confirm order &amp; booking">✅ تأكيد الطلب والحجز</button>
+          <button type="button" class="sim-btn" id="reReset" data-ar="🔄 طلب جديد" data-en="🔄 New order">🔄 طلب جديد</button>
+        </div>
       </div>
     </article>
   </section>
@@ -1560,6 +1625,114 @@ certDialog.addEventListener("close",function(){
   if(lastCertButton) lastCertButton.focus();
 });
 
+/* ---------- Restorant sim: menu, table booking, bill ---------- */
+var RE_MENU=[
+  {ar:"برجر لحم",en:"Beef burger",price:120},
+  {ar:"بيتزا مارجريتا",en:"Margherita pizza",price:150},
+  {ar:"باستا ألفريدو",en:"Alfredo pasta",price:135},
+  {ar:"سلطة سيزر",en:"Caesar salad",price:75},
+  {ar:"عصير برتقال",en:"Orange juice",price:45},
+  {ar:"تشيز كيك",en:"Cheesecake",price:65}
+];
+var RE_TXT={
+  ar:{cur:"ج.م",table:"ترابيزة",noTable:"لسه ما حجزتش ترابيزة",bill:"🧾 الفاتورة",total:"الإجمالي",
+      empty:"لسه ما اخترتش حاجة — اختر صنفًا من القائمة فوق 👆",
+      hint:"اختر أصنافك من القائمة واحجز ترابيزة، والفاتورة هتتحسب لوحدها 👇",
+      needItem:"اختر صنفًا واحدًا على الأقل الأول 🍽️",
+      needTable:"واحجز ترابيزة عشان نكمّل الحجز 🪑",
+      add:"إضافة",remove:"إنقاص",booked:"محجوزة"},
+  en:{cur:"EGP",table:"Table",noTable:"No table booked yet",bill:"🧾 Bill",total:"Total",
+      empty:"Nothing picked yet — choose an item from the menu above 👆",
+      hint:"Pick your items, book a table, and the bill calculates itself 👇",
+      needItem:"Pick at least one item first 🍽️",
+      needTable:"Book a table to complete the reservation 🪑",
+      add:"Add",remove:"Remove one",booked:"booked"}
+};
+var reQty=RE_MENU.map(function(){return 0;});
+var reTable=null, reDone=false, reStatusKey="hint";
+var reBusy=[1,4]; /* T2 and T5 start out booked */
+var reMenuEl=document.getElementById("reMenu"), reTablesEl=document.getElementById("reTables"),
+    reBillEl=document.getElementById("reBill"), reStatusEl=document.getElementById("reStatus"),
+    reConfirmBtn=document.getElementById("reConfirm");
+function reTotal(){
+  var sum=0;
+  RE_MENU.forEach(function(item,i){ sum+=item.price*reQty[i]; });
+  return sum;
+}
+function renderRest(){
+  var t=RE_TXT[lang];
+  reMenuEl.innerHTML="";
+  RE_MENU.forEach(function(item,i){
+    var row=document.createElement("div");
+    row.className="re-item"+(reQty[i]>0?" sel":"");
+    var info=document.createElement("div"); info.className="re-info";
+    var name=document.createElement("span"); name.className="re-name"; name.textContent=item[lang];
+    var price=document.createElement("span"); price.className="re-price";
+    price.textContent=item.price+" "+t.cur;
+    info.appendChild(name); info.appendChild(price);
+    var stepper=document.createElement("div"); stepper.className="re-stepper";
+    var minus=document.createElement("button"); minus.type="button"; minus.className="re-step";
+    minus.textContent="−"; minus.disabled=reDone||reQty[i]===0;
+    minus.setAttribute("aria-label",t.remove+" "+item[lang]);
+    minus.onclick=function(){ if(reQty[i]>0){ reQty[i]--; reStatusKey="hint"; renderRest(); } };
+    var qty=document.createElement("span"); qty.className="re-qty"; qty.textContent=reQty[i];
+    var plus=document.createElement("button"); plus.type="button"; plus.className="re-step";
+    plus.textContent="+"; plus.disabled=reDone||reQty[i]>=9;
+    plus.setAttribute("aria-label",t.add+" "+item[lang]);
+    plus.onclick=function(){ if(reQty[i]<9){ reQty[i]++; reStatusKey="hint"; renderRest(); } };
+    stepper.appendChild(minus); stepper.appendChild(qty); stepper.appendChild(plus);
+    row.appendChild(info); row.appendChild(stepper);
+    reMenuEl.appendChild(row);
+  });
+  reTablesEl.innerHTML="";
+  for(var n=0;n<6;n++){
+    (function(n){
+      var b=document.createElement("button"); b.type="button";
+      var isBusy=reBusy.indexOf(n)>-1 && !(reDone&&reTable===n);
+      b.className="re-table"+(reTable===n?" sel":"");
+      b.textContent="T"+(n+1);
+      b.disabled=reDone||isBusy;
+      b.setAttribute("aria-pressed",reTable===n?"true":"false");
+      b.setAttribute("aria-label",t.table+" T"+(n+1)+(isBusy?" — "+t.booked:""));
+      b.onclick=function(){ reTable=n; reStatusKey="hint"; renderRest(); };
+      reTablesEl.appendChild(b);
+    })(n);
+  }
+  var html='<div class="re-bill-head"><span>'+t.bill+'</span><span>'+
+    (reTable===null?t.noTable:"🪑 "+t.table+" T"+(reTable+1))+"</span></div>";
+  var lines="";
+  RE_MENU.forEach(function(item,i){
+    if(reQty[i]>0) lines+='<div class="re-line"><span>'+item[lang]+" × "+reQty[i]+
+      "</span><span>"+(item.price*reQty[i])+" "+t.cur+"</span></div>";
+  });
+  html+= lines || '<div class="re-empty">'+t.empty+"</div>";
+  html+='<div class="re-total"><span>'+t.total+"</span><span>"+reTotal()+" "+t.cur+"</span></div>";
+  reBillEl.innerHTML=html;
+  if(reStatusKey==="done"){
+    reStatusEl.textContent = lang==="ar"
+      ? "✅ تم تأكيد الطلب وحجز ترابيزة T"+(reTable+1)+" — الإجمالي "+reTotal()+" "+t.cur+". بالهنا والشفا! 🍽️"
+      : "✅ Order confirmed and Table T"+(reTable+1)+" booked — total "+reTotal()+" "+t.cur+". Enjoy your meal! 🍽️";
+  } else {
+    reStatusEl.textContent=t[reStatusKey]||t.hint;
+  }
+  reConfirmBtn.disabled=reDone;
+}
+renderRest();
+reConfirmBtn.onclick=function(){
+  var picked=reQty.some(function(q){return q>0;});
+  if(!picked){ reStatusKey="needItem"; renderRest(); return; }
+  if(reTable===null){ reStatusKey="needTable"; renderRest(); return; }
+  reDone=true; reStatusKey="done";
+  if(reBusy.indexOf(reTable)===-1) reBusy.push(reTable);
+  renderRest();
+};
+document.getElementById("reReset").onclick=function(){
+  reQty=RE_MENU.map(function(){return 0;});
+  reTable=null; reDone=false; reStatusKey="hint";
+  if(reBusy.length>=6) reBusy=[1,4];
+  renderRest();
+};
+
 /* ---------- language toggle ---------- */
 var langBtn=document.getElementById("langBtn");
 function setLang(l){
@@ -1582,6 +1755,7 @@ function setLang(l){
   if(hasGsap && !reduced) gsap.fromTo("main",{opacity:.35},{opacity:1,duration:.45,ease:"power2.out",clearProps:"opacity"});
   renderQuiz();
   resetChat();
+  renderRest();
   opStatus.textContent = OP_TXT[l].done;
   if(reduced) ngRender();
 }
