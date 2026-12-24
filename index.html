@@ -759,7 +759,7 @@ nav.main a:hover{background:transparent;color:var(--text)}
 
 /* ---------- Restorant sim: menu, table booking, bill ---------- */
 .sim-re{background:linear-gradient(165deg,#4a2410,#2a1408 78%)}
-.re-menu{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.re-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .re-item{display:flex;align-items:center;gap:8px;border:1.5px solid rgba(255,247,234,.28);
   background:rgba(255,247,234,.07);border-radius:14px;padding:10px 12px;min-height:58px;
   transition:border-color var(--t-fast) var(--ease-out),background var(--t-med) var(--ease-out)}
@@ -768,7 +768,7 @@ nav.main a:hover{background:transparent;color:var(--text)}
 .re-item .re-name{display:block;font-weight:800;font-size:15px;line-height:1.35}
 .re-item .re-price{display:block;color:#f5d9a8;font-weight:700;font-size:13px;margin-top:1px}
 .re-stepper{display:flex;align-items:center;gap:5px;flex:none}
-.re-step{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,247,234,.4);
+.re-step{width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,247,234,.4);
   background:rgba(255,247,234,.1);color:#fff7ea;font:inherit;font-weight:900;font-size:16px;
   line-height:1;cursor:pointer;display:grid;place-items:center;
   transition:background var(--t-fast) var(--ease-out),transform var(--t-med) var(--ease-out)}
@@ -779,7 +779,7 @@ nav.main a:hover{background:transparent;color:var(--text)}
 .re-tables{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .re-tables .re-lbl{font-weight:800;font-size:15px}
 .re-table{border:1.5px solid rgba(255,247,234,.32);background:rgba(255,247,234,.07);color:#fff7ea;
-  font:inherit;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px;
+  font:inherit;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:44px;
   transition:border-color var(--t-fast) var(--ease-out),background var(--t-med) var(--ease-out),transform var(--t-med) var(--ease-out)}
 .re-table:hover{border-color:#f2a93b;transform:translateY(-1px)}
 .re-table.sel{background:linear-gradient(120deg,#c1440a,#9e3608);border-color:#f2c094}
@@ -794,7 +794,41 @@ nav.main a:hover{background:transparent;color:var(--text)}
   color:#f5d9a8;padding-top:9px;margin-top:8px;border-top:1px solid rgba(255,247,234,.18)}
 .re-status{font-weight:800;font-size:15.5px;line-height:1.7;color:#ede3c8;min-height:26px}
 .sim-btn:disabled{opacity:.45;cursor:default;transform:none}
-@media(max-width:420px){.re-menu{grid-template-columns:1fr 1fr}.re-item{padding:9px 10px}.re-item .re-name{font-size:14px}}
+.sim-re .sim-btn{min-height:46px}
+.re-bill .re-line span:first-child,.re-bill .re-bill-head span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.re-bill .re-line span:last-child,.re-bill .re-bill-head span:last-child,
+.re-bill .re-total span:last-child{white-space:nowrap}
+
+/* Restorant on a phone: one honest column. The menu was two columns
+   squeezed beside the steppers, so item names crushed into a sliver.
+   Now each dish is a full-width row, tables sit in a 3-up grid,
+   the bill stacks cleanly, and every tap target is at least 44px. */
+@media(max-width:640px){
+  .project-re{grid-template-columns:minmax(0,1fr)}
+  .project-re .p-body{padding:22px 18px 20px;min-width:0}
+  .project-re .p-body h3{font-size:30px}
+  .project-re .p-body h3 small{font-size:15px;line-height:1.7}
+  .project-re .p-row p{font-size:15.5px}
+  .project-re .p-links{flex-direction:column}
+  .project-re .p-link{width:100%;justify-content:center;min-height:50px}
+  .project-re .p-sim{padding:18px 14px 20px;gap:16px;min-height:0;min-width:0}
+  .project-re .sim-head{flex-wrap:wrap;font-size:14px}
+  .re-menu{grid-template-columns:minmax(0,1fr);gap:10px}
+  .re-item{min-height:66px;padding:10px 12px;gap:10px}
+  .re-item .re-name{font-size:16px}
+  .re-item .re-price{font-size:14px}
+  .re-stepper{gap:6px}
+  .re-step{width:44px;height:44px;border-radius:12px;font-size:20px}
+  .re-qty{min-width:28px;font-size:17px}
+  .re-tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .re-tables .re-lbl{grid-column:1/-1;font-size:16px}
+  .re-table{min-height:50px;font-size:16px;padding:10px 6px}
+  .re-bill{padding:14px;font-size:15.5px}
+  .re-bill .re-bill-head{flex-wrap:wrap;gap:4px 12px}
+  .re-status{font-size:15.5px;min-height:0}
+  .project-re .sim-btns{flex-direction:column;gap:10px;margin-top:0}
+  .project-re .sim-btn{width:100%;min-height:52px;font-size:16px}
+}
 
 /* ============================================================
    Hero repair — name first, no empty stage.
@@ -1087,7 +1121,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
       </div>
     </article>
     <!-- Restorant -->
-    <article class="project tilt reveal">
+    <article class="project project-re tilt reveal">
       <div class="p-body">
         <span class="p-tag" style="background:rgba(147,50,10,.14);color:var(--gold-deep)" data-ar="🍽️ تطبيق سطح مكتب — Qt / C++" data-en="🍽️ Desktop app — Qt / C++">🍽️ تطبيق سطح مكتب — Qt / C++</span>
         <h3>Restorant<small data-ar="نظام طلبات وحجز ترابيزات للمطاعم — من تسجيل الدخول حتى الفاتورة" data-en="Restaurant ordering &amp; table booking — from login to the bill">نظام طلبات وحجز ترابيزات للمطاعم — من تسجيل الدخول حتى الفاتورة</small></h3>
