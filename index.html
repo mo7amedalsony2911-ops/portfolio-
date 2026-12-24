@@ -899,6 +899,29 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
   .hero .hello,.hero h1 .word>span,.hero .ar-name,.hero p.lead,
   .hero-cta,.hero-meta,.portrait-wrap,.scroll-hint{animation:none}
 }
+
+/* ---------- cards added from data.json (dashboard) ----------
+   Same cream/orange/olive system as the built-in cards: the project
+   panel is a deep warm instrument like the simulations, with the
+   project's monogram and stack; certificates reuse .cert-card. */
+.dyn-sim{align-items:center;justify-content:center;text-align:center}
+.dyn-sim .sim-head{align-self:flex-start;max-width:100%}
+.dyn-sim .sim-head span:last-child{overflow-wrap:anywhere;text-align:start}
+.dyn-mono{font-family:"Sora","Tajawal",sans-serif;font-size:clamp(60px,8.5vw,100px);
+  font-weight:800;line-height:1;color:#f5d9a8;letter-spacing:1px;
+  border:1.5px solid rgba(245,217,168,.45);border-radius:28px;
+  padding:26px 36px;background:rgba(0,0,0,.22);margin-block:auto;max-width:100%}
+.dyn-stack{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:#ede3c8;
+  background:rgba(0,0,0,.30);border:1px solid rgba(255,247,234,.20);
+  border-radius:12px;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}
+.dyn-host{font-family:"JetBrains Mono",monospace;font-size:12.5px;
+  color:rgba(255,247,234,.65);overflow-wrap:anywhere}
+.dyn-card .p-body h3,.dyn-card .p-body p,.dyn-card .cert-body h3,
+.dyn-card .cert-body p{overflow-wrap:anywhere}
+.cert-open.dyn-noimg{display:grid;place-items:center;cursor:default;
+  background:linear-gradient(160deg,#f7ebd6,#eeddc0)}
+.cert-open.dyn-noimg svg{width:74px;height:74px;color:#b93f08;opacity:.85}
+@media(max-width:900px){.dyn-sim{min-height:230px}}
 </style>
 </head>
 <body>
@@ -961,7 +984,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
       </div>
       <a class="portrait-badge" href="#certificates" aria-label="عرض الشهادات الست">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-2 8 5.5-3 5.5 3-2-8"/></svg>
-        <span style="margin:0"><b>6</b><span data-ar="شهادات موثقة" data-en="verified certificates">شهادات موثقة</span></span>
+        <span style="margin:0"><b id="certBadgeCount">6</b><span data-ar="شهادات موثقة" data-en="verified certificates">شهادات موثقة</span></span>
       </a>
     </figure>
    </div>
@@ -975,9 +998,9 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
        data-en="I'm <b>Mohamed Hossam Mohamed</b>, a student at the Faculty of Computers &amp; Information, <b>Innovation University</b>. I love turning everyday problems into working software: NileGuard helps farmers make the right irrigation decision, the Muallim platform serves teachers and students, OPTIMIND generates university timetables with a C++ engine, Campus AI is an AI academic advisor that finds alternatives for missed lectures and sections, and Restorant is a Qt/C++ desktop app for restaurant ordering, table booking and billing. My projects are on GitHub — try them yourself.">أنا <b>محمد حسام محمد</b>، طالب بكلية الحاسبات والمعلومات في <b>Innovation University</b>. أحب تحويل المشاكل اليومية إلى برامج تعمل فعلًا: مشروعي NileGuard يساعد الفلاح على قرار الري الصحيح، ومنصة «معلّم» تخدم المدرسين والطلاب، وOPTIMIND يولّد جداول الجامعة بمحرك C++، وCampus AI مرشد أكاديمي ذكي يجد بدائل للمحاضرات والسكاشن الفائتة لطلاب جامعتي، وRestorant تطبيق سطح مكتب بـ Qt وC++ لطلبات المطاعم وحجز الترابيزات والفاتورة. مشاريعي مرفوعة على GitHub ويمكنك تجربتها بنفسك.</p>
     <div class="stats">
       <div class="stat reveal"><div class="n"><span class="count" data-to="3">3</span></div><div class="t" data-ar="لغات برمجة" data-en="Programming languages">لغات برمجة</div></div>
-      <div class="stat reveal"><div class="n"><span class="count" data-to="5">5</span></div><div class="t" data-ar="مشاريع حقيقية" data-en="Real projects">مشاريع حقيقية</div></div>
+      <div class="stat reveal"><div class="n"><span class="count" id="countProjects" data-to="5">5</span></div><div class="t" data-ar="مشاريع حقيقية" data-en="Real projects">مشاريع حقيقية</div></div>
       <div class="stat reveal"><div class="n"><span class="count" data-to="3">3</span></div><div class="t" data-ar="مستودعات عامة على GitHub" data-en="Public GitHub repos">مستودعات عامة على GitHub</div></div>
-      <div class="stat reveal"><div class="n"><span class="count" data-to="6">6</span></div><div class="t" data-ar="شهادات وورش موثقة" data-en="Certificates &amp; workshops">شهادات وورش موثقة</div></div>
+      <div class="stat reveal"><div class="n"><span class="count" id="countCerts" data-to="6">6</span></div><div class="t" data-ar="شهادات وورش موثقة" data-en="Certificates &amp; workshops">شهادات وورش موثقة</div></div>
     </div>
   </section>
 
@@ -1158,7 +1181,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
          data-en="A Computers &amp; Information student studying data structures, algorithms and programming, applying what I learn in real projects published on GitHub — including the OPTIMIND data-structures timetabling project.">طالب حاسبات ومعلومات أدرس هياكل البيانات والخوارزميات والبرمجة، وأطبق ما أتعلمه في مشاريع حقيقية منشورة على GitHub — منها مشروع هياكل البيانات OPTIMIND لجدولة الجامعة.</p>
       <div class="todo-row">
         <span class="todo" data-ar="✏️ السنة الدراسية: تُضاف هنا" data-en="✏️ Academic year: to be added">✏️ السنة الدراسية: تُضاف هنا</span>
-        <a class="todo" href="#certificates" style="text-decoration:none;border-color:rgba(91,107,47,.55);color:var(--champagne)" data-ar="عرض الشهادات الست ↓" data-en="View the six certificates ↓">عرض الشهادات الست ↓</a>
+        <a class="todo" id="eduCertLink" href="#certificates" style="text-decoration:none;border-color:rgba(91,107,47,.55);color:var(--champagne)" data-ar="عرض الشهادات الست ↓" data-en="View the six certificates ↓">عرض الشهادات الست ↓</a>
       </div>
     </div>
   </section>
@@ -1308,6 +1331,7 @@ html[dir="ltr"] .portrait-outline{transform:translate(12px,12px)}
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var lang = "ar";
+var certTotal = 6; /* grows when data.json adds certificates */
 var hasGsap = typeof window.gsap !== "undefined";
 if(!hasGsap || reduced || typeof window.ScrollTrigger === "undefined") document.documentElement.classList.add("no-anim");
 
@@ -1783,7 +1807,8 @@ function setLang(l){
     el.setAttribute("aria-label",el.getAttribute("data-label-"+l));
   });
   document.querySelector(".portrait-badge").setAttribute("aria-label",
-    l==="ar" ? "عرض الشهادات الست" : "View the six certificates");
+    l==="ar" ? (certTotal===6 ? "عرض الشهادات الست" : "عرض الشهادات ("+certTotal+")")
+             : (certTotal===6 ? "View the six certificates" : "View the "+certTotal+" certificates"));
   if(certDialog.open) renderCert();
   langBtn.textContent = l==="ar" ? "EN 🌐" : "عربي 🌐";
   if(hasGsap && !reduced) gsap.fromTo("main",{opacity:.35},{opacity:1,duration:.45,ease:"power2.out",clearProps:"opacity"});
@@ -1794,6 +1819,317 @@ function setLang(l){
   if(reduced) ngRender();
 }
 langBtn.onclick=function(){ setLang(lang==="ar"?"en":"ar"); };
+
+/* ---------- data.json: projects & certificates from the dashboard ----------
+   The separate dashboard site writes data.json next to this file on
+   GitHub Pages: {projects:[{id,title_ar,title_en,description_ar,
+   description_en,technologies:[],repo_url,live_url}],
+   certificates:[{id,title_ar,title_en,issuer,date,image}]} where
+   image is a repo-relative path (assets/certs/x.png) or a full URL.
+   Anything found there is appended as cards in this site's own design,
+   language and animation, and the counters follow. If the file is
+   absent or unreadable, the built-in site stands alone, silently. */
+(function(){
+  if(!window.fetch) return;
+  var ZOOM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+  var AWARD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-2 8 5.5-3 5.5 3-2-8"/></svg>';
+  var CAL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
+  var SIMS=["sim-ng","sim-mu","sim-op","sim-ca","sim-re"];
+  var TAGS=[["rgba(91,107,47,.15)","var(--champagne)"],
+            ["rgba(194,65,12,.13)","var(--gold)"],
+            ["rgba(180,83,9,.15)","var(--gold2)"],
+            ["rgba(147,50,10,.14)","var(--gold-deep)"]];
+
+  function txt(v){ return typeof v==="string" ? v.trim() : ""; }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")
+                           .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function el(tag,cls){ var e=document.createElement(tag);
+    if(cls) e.className=cls; return e; }
+  /* Bilingual text that the language toggle can swap like built-in copy.
+     Values are escaped: setLang assigns via innerHTML. */
+  function bi(node,ar,en){
+    node.setAttribute("data-ar",esc(ar));
+    node.setAttribute("data-en",esc(en));
+    node.textContent = lang==="ar" ? ar : en;
+    return node;
+  }
+  function safeUrl(v,allowDataImage){
+    v=txt(v); if(!v) return "";
+    if(allowDataImage && /^data:image\//i.test(v)) return v;
+    try{
+      var u=new URL(v,document.baseURI);
+      return (u.protocol==="http:"||u.protocol==="https:") ? u.href : "";
+    }catch(e){ return ""; }
+  }
+  function hostOf(url){
+    try{ return new URL(url).hostname.replace(/^www\./,""); }
+    catch(e){ return ""; }
+  }
+  function fmtDate(v){
+    v=txt(v); if(!v) return {ar:"",en:""};
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+    if(m){
+      var d=new Date(+m[1],+m[2]-1,+m[3]);
+      if(!isNaN(d.getTime())){
+        try{
+          return {
+            ar:d.toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long",year:"numeric"}),
+            en:d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})
+          };
+        }catch(e){ /* fall through to the raw string */ }
+      }
+    }
+    return {ar:v,en:v};
+  }
+  function animateIn(card){
+    if(hasGsap && !reduced && typeof window.ScrollTrigger!=="undefined"){
+      gsap.fromTo(card,{opacity:0,y:26},
+        {opacity:1,y:0,duration:.85,ease:"power4.out",
+         clearProps:"transform,opacity",
+         scrollTrigger:{trigger:card,start:"top 88%",once:true}});
+    }
+  }
+  function initials(s){
+    var words=s.split(/\s+/).filter(function(w){ return /[\w\u0600-\u06FF]/.test(w); });
+    if(!words.length) return "</>";
+    return words.slice(0,2).map(function(w){
+      return w.replace(/^[^\w\u0600-\u06FF]+/,"").charAt(0).toUpperCase();
+    }).join("");
+  }
+
+  function buildProject(p,index){
+    var titleAr=txt(p.title_ar)||txt(p.titleAr)||txt(p.title_en)||txt(p.titleEn);
+    var titleEn=txt(p.title_en)||txt(p.titleEn)||txt(p.title_ar)||txt(p.titleAr);
+    if(!titleAr && !titleEn) return null;
+    var descAr=txt(p.description_ar)||txt(p.descAr)||
+               txt(p.description_en)||txt(p.descEn);
+    var descEn=txt(p.description_en)||txt(p.descEn)||
+               txt(p.description_ar)||txt(p.descAr);
+    var techList=Array.isArray(p.technologies) ? p.technologies
+               : (Array.isArray(p.tech) ? p.tech : []);
+    var tech=techList.map(txt)
+      .filter(function(t){ return !!t; }).slice(0,12);
+    var repo=safeUrl(p.repo_url||p.repo), live=safeUrl(p.live_url||p.live);
+
+    var card=el("article","project tilt dyn-card"+(index%2 ? " flip" : ""));
+    var body=el("div","p-body");
+    var tag=bi(el("span","p-tag"),"💼 مشروع","💼 Project");
+    var tc=TAGS[index%TAGS.length];
+    tag.style.background=tc[0]; tag.style.color=tc[1];
+    body.appendChild(tag);
+
+    var h=el("h3");
+    h.appendChild(bi(el("span"),titleAr,titleEn));
+    if(titleAr!==titleEn) h.appendChild(bi(el("small"),titleEn,titleAr));
+    body.appendChild(h);
+
+    if(descAr||descEn){
+      var row=el("div","p-row");
+      var k=bi(el("div","k"),"عن المشروع","About the project");
+      k.style.color="var(--gold)";
+      row.appendChild(k);
+      row.appendChild(bi(el("p"),descAr,descEn));
+      body.appendChild(row);
+    }
+    if(tech.length){
+      var techs=el("div","techs");
+      tech.forEach(function(t){
+        var s=el("span","tech"); s.textContent=t; techs.appendChild(s);
+      });
+      body.appendChild(techs);
+    }
+    if(live||repo){
+      var links=el("div","p-links");
+      if(live){
+        var a=el("a","p-link solid");
+        a.href=live; a.target="_blank"; a.rel="noopener";
+        a.appendChild(bi(el("span"),"جرّب الموقع الحي","Live site"));
+        a.appendChild(document.createTextNode(" ↗"));
+        links.appendChild(a);
+      }
+      if(repo){
+        var b=el("a","p-link line");
+        b.href=repo; b.target="_blank"; b.rel="noopener";
+        var isGh=/github\.com/i.test(repo);
+        b.appendChild(bi(el("span"),
+          isGh ? "GitHub" : "الكود المصدري",
+          isGh ? "GitHub" : "Source code"));
+        b.appendChild(document.createTextNode(" ↗"));
+        links.appendChild(b);
+      }
+      body.appendChild(links);
+    }
+    card.appendChild(body);
+
+    /* Visual panel: same deep warm instrument as the live sims. */
+    var sim=el("div","p-sim dyn-sim "+SIMS[index%SIMS.length]);
+    var head=el("div","sim-head");
+    head.appendChild(el("span","live"));
+    head.appendChild(bi(el("span"),titleAr,titleEn));
+    sim.appendChild(head);
+    var mono=el("div","dyn-mono");
+    mono.setAttribute("aria-hidden","true");
+    mono.textContent=initials(titleEn||titleAr);
+    sim.appendChild(mono);
+    if(tech.length){
+      var stack=el("div","dyn-stack");
+      stack.dir="ltr";
+      stack.textContent="$ "+tech.join(" · ");
+      sim.appendChild(stack);
+    }
+    var host=hostOf(live||repo);
+    if(host){
+      var hd=el("div","dyn-host");
+      hd.dir="ltr"; hd.textContent=host;
+      sim.appendChild(hd);
+    }
+    card.appendChild(sim);
+    return card;
+  }
+
+  function onCertImgError(card,btn){
+    var i=certCards.indexOf(card);
+    if(i>-1) certCards.splice(i,1);
+    var ph=el("div","cert-open dyn-noimg");
+    ph.setAttribute("aria-hidden","true");
+    ph.innerHTML=AWARD_SVG;
+    card.replaceChild(ph,btn);
+  }
+
+  function buildCert(c){
+    var titleAr=txt(c.title_ar)||txt(c.titleAr)||txt(c.title_en)||txt(c.titleEn);
+    var titleEn=txt(c.title_en)||txt(c.titleEn)||txt(c.title_ar)||txt(c.titleAr);
+    if(!titleAr && !titleEn) return null;
+    var issuer=txt(c.issuer);
+    var date=fmtDate(c.date);
+    var image=safeUrl(c.image,true);
+
+    var card=el("article","cert-card dyn-card");
+    card.setAttribute("data-title-ar",titleAr);
+    card.setAttribute("data-title-en",titleEn);
+    card.setAttribute("data-detail-ar",
+      [issuer,date.ar].filter(function(s){ return !!s; }).join(" · "));
+    card.setAttribute("data-detail-en",
+      [issuer,date.en].filter(function(s){ return !!s; }).join(" · "));
+
+    if(image){
+      var btn=el("button","cert-open");
+      btn.type="button";
+      btn.setAttribute("data-label-ar","تكبير "+titleAr);
+      btn.setAttribute("data-label-en","Enlarge "+titleEn);
+      btn.setAttribute("aria-label",
+        lang==="ar" ? "تكبير "+titleAr : "Enlarge "+titleEn);
+      var img=el("img");
+      img.src=image;
+      img.setAttribute("data-full",image);
+      img.loading="lazy"; img.decoding="async";
+      img.setAttribute("data-alt-ar",titleAr);
+      img.setAttribute("data-alt-en",titleEn);
+      img.alt = lang==="ar" ? titleAr : titleEn;
+      img.addEventListener("error",function(){ onCertImgError(card,btn); });
+      btn.appendChild(img);
+      var zoom=el("span","cert-zoom");
+      zoom.setAttribute("aria-hidden","true");
+      zoom.innerHTML=ZOOM_SVG;
+      btn.appendChild(zoom);
+      btn.addEventListener("click",function(){
+        var i=certCards.indexOf(card);
+        if(i>-1) openCert(i,btn);
+      });
+      card.appendChild(btn);
+    }else{
+      var ph=el("div","cert-open dyn-noimg");
+      ph.setAttribute("aria-hidden","true");
+      ph.innerHTML=AWARD_SVG;
+      card.appendChild(ph);
+    }
+
+    var body=el("div","cert-body");
+    var meta=el("div","cert-meta");
+    meta.appendChild(bi(el("span","cert-type"),"شهادة","Certificate"));
+    meta.appendChild(el("span","cert-no"));
+    body.appendChild(meta);
+    body.appendChild(bi(el("h3"),titleAr,titleEn));
+    if(issuer){
+      var p=el("p"); p.textContent=issuer; body.appendChild(p);
+    }
+    if(date.ar||date.en){
+      var dr=el("div","cert-date");
+      dr.innerHTML=CAL_SVG;
+      dr.appendChild(bi(el("span"),date.ar,date.en));
+      body.appendChild(dr);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function updateCounters(){
+    var projects=document.querySelectorAll("#projects .project").length;
+    var cards=document.querySelectorAll(".cert-card");
+    certTotal=cards.length;
+    cards.forEach(function(card,i){
+      var no=card.querySelector(".cert-no");
+      if(no) no.textContent=
+        String(i+1).padStart(2,"0")+" / "+String(certTotal).padStart(2,"0");
+    });
+    [["countProjects",projects],["countCerts",certTotal]].forEach(function(pair){
+      var s=document.getElementById(pair[0]);
+      if(!s) return;
+      s.dataset.to=pair[1];
+      s.textContent=pair[1];
+    });
+    var badge=document.getElementById("certBadgeCount");
+    if(badge) badge.textContent=certTotal;
+    document.querySelector(".portrait-badge").setAttribute("aria-label",
+      lang==="ar"
+        ? (certTotal===6 ? "عرض الشهادات الست" : "عرض الشهادات ("+certTotal+")")
+        : (certTotal===6 ? "View the six certificates"
+                         : "View the "+certTotal+" certificates"));
+    var edu=document.getElementById("eduCertLink");
+    if(edu && certTotal!==6){
+      edu.setAttribute("data-ar","عرض الشهادات ("+certTotal+") ↓");
+      edu.setAttribute("data-en","View the "+certTotal+" certificates ↓");
+      edu.textContent=edu.getAttribute("data-"+lang);
+    }
+  }
+
+  fetch("data.json",{cache:"no-cache"})
+    .then(function(r){
+      if(!r.ok) throw new Error("data.json unavailable");
+      return r.json();
+    })
+    .then(function(data){
+      if(!data || typeof data!=="object") return;
+      var projects=(Array.isArray(data.projects)?data.projects:[]).slice(0,60);
+      var certs=(Array.isArray(data.certificates)?data.certificates:[]).slice(0,60);
+      var projSec=document.getElementById("projects");
+      var certGrid=document.querySelector(".cert-grid");
+      if(!projSec || !certGrid) return;
+      var base=projSec.querySelectorAll(".project").length;
+      var added=0;
+      projects.forEach(function(p,i){
+        if(!p || typeof p!=="object") return;
+        var card=buildProject(p,base+i);
+        if(card){ projSec.appendChild(card); animateIn(card); added++; }
+      });
+      certs.forEach(function(c){
+        if(!c || typeof c!=="object") return;
+        var card=buildCert(c);
+        if(card){
+          certGrid.appendChild(card);
+          if(card.querySelector("button.cert-open")) certCards.push(card);
+          animateIn(card); added++;
+        }
+      });
+      if(added){
+        updateCounters();
+        document.dispatchEvent(new Event("portfolio:dyn"));
+        if(hasGsap && typeof window.ScrollTrigger!=="undefined")
+          ScrollTrigger.refresh();
+      }
+    })
+    .catch(function(){ /* No data.json yet: built-in content only. */ });
+})();
 })();
 </script>
 <script>
@@ -1849,11 +2185,24 @@ function springCard(el, maxDeg, lift){
   });
   el.addEventListener("pointerleave",function(){ inside=false; tx=0; ty=0; start(); });
 }
-document.querySelectorAll(".skill").forEach(function(el){ springCard(el,4.5,4); });
-document.querySelectorAll(".stat").forEach(function(el){ springCard(el,5,3); });
-document.querySelectorAll(".cert-card").forEach(function(el){ springCard(el,3.2,4); });
-document.querySelectorAll(".project").forEach(function(el){ springCard(el,1.5,3); });
-document.querySelectorAll(".edu").forEach(function(el){ springCard(el,1.2,2); });
+/* Bound once per element; re-run when data.json cards arrive. */
+function bindSprings(){
+  function bind(sel,fn){
+    document.querySelectorAll(sel).forEach(function(elm){
+      if(elm.dataset.boundFx) return;
+      elm.dataset.boundFx="1";
+      fn(elm);
+    });
+  }
+  bind(".skill",function(elm){ springCard(elm,4.5,4); });
+  bind(".stat",function(elm){ springCard(elm,5,3); });
+  bind(".cert-card",function(elm){ springCard(elm,3.2,4); });
+  bind(".project",function(elm){ springCard(elm,1.5,3); });
+  bind(".edu",function(elm){ springCard(elm,1.2,2); });
+  bind(".btn,.p-link,.c-link",magnetic);
+}
+bindSprings();
+document.addEventListener("portfolio:dyn",bindSprings);
 
 /* Buttons lean a few pixels toward the cursor, then spring home */
 function magnetic(el){
@@ -1873,7 +2222,6 @@ function magnetic(el){
   });
   el.addEventListener("pointerleave",function(){ inside=false; tx=0; ty=0; start(); });
 }
-document.querySelectorAll(".btn,.p-link,.c-link").forEach(magnetic);
 })();
 </script>
 </body>
